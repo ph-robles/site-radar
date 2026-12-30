@@ -55,6 +55,18 @@ export default function HomePage() {
           </p>
         </button>
 
+        {/* CARD: VENCIMENTOS */}
+        <button
+          onClick={() => router.push("/vencimentos")}
+          className="col-span-2 bg-[#7300E6] shadow-md rounded-2xl p-5 flex flex-col items-center justify-center gap-2
+           hover:shadow-xl active:scale-95 transition"
+        >
+          <span className="text-4xl">⏰</span>
+          <p className="font-semibold text-white text-center text-lg">
+            Fila de Vencimentos
+          </p>
+        </button>
+
         {/* CARD: MAPA */}
         <button
           onClick={() => router.push("/mapa")}

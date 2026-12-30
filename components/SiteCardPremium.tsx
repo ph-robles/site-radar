@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getStatusPremium, formatarData } from "@/lib/status";
 import FotoGaleria from "@/components/FotoGaleria";
 import { formatarDetentora, textoOuPendente, isCapacitada } from "@/lib/format";
+import PedirAcesso from "@/components/PedirAcesso";
 
 export default function SiteCardPremium({ site }: { site: any }) {
     const status = getStatusPremium(site.data_vencimento);
@@ -102,6 +103,8 @@ export default function SiteCardPremium({ site }: { site: any }) {
 
 
 
+
+            <PedirAcesso site={site} />
 
             {/* Botões de Mapa e Rota */}
             <div className="flex gap-3 mt-4">

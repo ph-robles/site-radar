@@ -11,6 +11,7 @@ import BotoesPremium from "@/components/BotoesPremium";
 import dynamic from "next/dynamic";
 const MiniMapa = dynamic(() => import("@/components/MiniMapa"), { ssr: false });
 import FotoGaleria from "@/components/FotoGaleria";
+import PedirAcesso from "@/components/PedirAcesso";
 
 const CAMPOS_EXTRA: [string, string][] = [
   ["cidade", "Cidade"], ["uf", "UF"], ["bairro", "Bairro"],
@@ -102,6 +103,7 @@ export default function ErbDetalhesPage({ params }: any) {
         </div>
       </div>
 
+      <PedirAcesso site={site} />
       <FotoGaleria sigla={site.sigla} endereco={site.endereco} />
       <BotoesPremium lat={site.lat} lon={site.lon} />
     </main>
