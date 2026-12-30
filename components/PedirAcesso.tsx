@@ -55,7 +55,7 @@ export default function PedirAcesso({ site }: { site: any }) {
   return (
     <div className={`mt-4 rounded-xl border p-3 ${urgente ? "bg-red-50 border-red-200" : "bg-gray-50 border-gray-200"}`}>
       <p className="text-sm font-bold text-gray-800">📩 Pedir acesso</p>
-      <p className="text-xs text-gray-600 mt-1">
+      <p className="text-xs text-[#374151] mt-1">
         Copie o pedido pronto ou envie para o contato responsável. Nenhum dado é gravado no site.
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">

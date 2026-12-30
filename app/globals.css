@@ -24,12 +24,8 @@
   --radius: 18px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* Site claro sempre: fundo dos cards é branco, texto precisa ser escuro
+   mesmo com o celular em modo escuro. */
 
 /* ── Base ──────────────────────────────────────────────────────── */
 body {

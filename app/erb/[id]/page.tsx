@@ -47,7 +47,7 @@ export default function ErbDetalhesPage({ params }: any) {
         <p className="text-gray-700">O site solicitado não existe na base de dados.</p>
         <div className="flex gap-3 justify-center">
           <Link href="/" className="bg-[#7300E6] text-white px-5 py-3 rounded-xl font-semibold shadow">Início</Link>
-          <Link href="/buscar" className="bg-white border px-5 py-3 rounded-xl font-semibold shadow">Buscar por sigla</Link>
+          <Link href="/buscar" className="bg-white border text-[#111827] px-5 py-3 rounded-xl font-semibold shadow">Buscar por sigla</Link>
         </div>
       </main>
     );
@@ -62,7 +62,7 @@ export default function ErbDetalhesPage({ params }: any) {
 
   return (
     <main className="p-4 space-y-6 max-w-xl mx-auto">
-      <button onClick={() => router.back()} className="bg-gray-200 px-4 py-2 rounded-xl shadow hover:bg-gray-300 transition">⬅️ Voltar</button>
+      <button onClick={() => router.back()} className="bg-gray-200 text-[#111827] font-semibold px-4 py-2 rounded-xl shadow hover:bg-gray-300 transition">⬅️ Voltar</button>
 
       <div className="bg-[#7300E6] text-white p-6 rounded-2xl shadow-lg">
         <h1 className="text-3xl font-extrabold">{site.sigla}</h1>
@@ -82,9 +82,9 @@ export default function ErbDetalhesPage({ params }: any) {
           )}
           <span className={`px-4 py-1 rounded-full font-semibold ${cor}`}>{status.label}</span>
         </div>
-        <p className="text-sm text-gray-600">Capacitada indica a estrutura do site. Quem libera a entrada é o acesso: confira o vencimento abaixo antes de ir a campo.</p>
-        <p className="text-sm"><b>Vencimento do acesso:</b> {site.data_vencimento ? formatarData(site.data_vencimento) : "não informado"}</p>
-        <p className="text-sm font-semibold">{status.mensagem}</p>
+        <p className="text-sm text-[#374151]">Capacitada indica a estrutura do site. Quem libera a entrada é o acesso: confira o vencimento abaixo antes de ir a campo.</p>
+        <p className="text-sm text-[#374151]"><b>Vencimento do acesso:</b> {site.data_vencimento ? formatarData(site.data_vencimento) : "não informado"}</p>
+        <p className="text-sm font-semibold text-[#111827]">{status.mensagem}</p>
       </div>
 
       <div className="bg-white shadow-md rounded-2xl p-5 space-y-3 border text-black">

@@ -198,7 +198,7 @@ export default function VencimentosPage() {
         </button>
       </div>
 
-      {carregando && <p className="text-center font-semibold py-8">Carregando fila...</p>}
+      {carregando && <p className="text-center font-semibold py-8 text-[#111827]">Carregando fila...</p>}
       {erro && <p className="text-red-600 font-semibold">{erro}</p>}
 
       {!carregando && !erro && (
@@ -224,7 +224,7 @@ export default function VencimentosPage() {
               <select
                 value={detentora}
                 onChange={(e) => setDetentora(e.target.value)}
-                className="mt-1 w-full min-h-[52px] rounded-xl border px-3 text-base bg-white"
+                className="mt-1 w-full min-h-[52px] rounded-xl border px-3 text-base bg-white text-[#111827]"
               >
                 <option value="">Todas as detentoras</option>
                 {detentoras.map((d) => (
@@ -234,7 +234,7 @@ export default function VencimentosPage() {
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-3 min-h-[52px] text-base font-semibold">
+            <label className="flex items-center gap-3 min-h-[52px] text-base font-semibold text-[#111827]">
               <input
                 type="checkbox"
                 checked={soCapacitadas}
@@ -278,11 +278,11 @@ export default function VencimentosPage() {
                     )}
                   </div>
                   <p className="text-gray-700 font-medium">{textoOuPendente(s.nome, "Nome não informado")}</p>
-                  <p className="text-gray-500 text-sm">{textoOuPendente(s.endereco, "Endereço não informado")}</p>
-                  <p className="text-sm mt-2">
+                  <p className="text-[#374151] text-sm">{textoOuPendente(s.endereco, "Endereço não informado")}</p>
+                  <p className="text-sm mt-2 text-[#374151]">
                     <b>Detentora:</b> {formatarDetentora(s.detentora)}
                   </p>
-                  <p className="text-sm">
+                  <p className="text-sm text-[#374151]">
                     <b>Vencimento:</b>{" "}
                     {s.data_vencimento ? formatarData(s.data_vencimento) : "não informado"}
                     {dias !== null &&
@@ -297,7 +297,7 @@ export default function VencimentosPage() {
             })}
           </div>
           {lista.length > 300 && (
-            <p className="text-sm text-gray-600 text-center">
+            <p className="text-sm text-[#374151] text-center">
               Mostrando os 300 mais urgentes de {lista.length}. Use o filtro por detentora ou copie a lista completa.
             </p>
           )}

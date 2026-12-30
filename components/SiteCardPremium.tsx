@@ -32,7 +32,7 @@ export default function SiteCardPremium({ site }: { site: any }) {
 
             {/* Nome e endereço */}
             <p className="text-gray-700 text-lg font-medium">{site.nome}</p>
-            <p className="text-gray-500 text-sm">{site.endereco}</p>
+            <p className="text-[#374151] text-sm">{site.endereco}</p>
 
             {/* Acesso e Informações do Site */}
             <div className="mt-3 text-black text-sm space-y-1">
@@ -95,7 +95,7 @@ export default function SiteCardPremium({ site }: { site: any }) {
                         ERB não capacitada
                     </span>
                 )}
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-[#374151] mt-1">
                     Capacitada indica a estrutura do site. Quem libera a entrada é o acesso acima: confira se está válido antes de ir a campo.
                 </p>
             </div>
