@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { formatarData } from "@/lib/status";
 import { formatarDetentora, isCapacitada, textoOuPendente } from "@/lib/format";
@@ -37,6 +38,8 @@ function faixaDoSite(site: any): Faixa | null {
 }
 
 export default function VencimentosPage() {
+  const router = useRouter();
+  const [autenticado, setAutenticado] = useState<boolean | null>(null);
   const [sites, setSites] = useState<any[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
@@ -47,6 +50,29 @@ export default function VencimentosPage() {
 
   useEffect(() => {
     document.title = "Fila de vencimentos — Site Radar";
+    let ativo = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!ativo) return;
+      if (data.session) {
+        setAutenticado(true);
+      } else {
+        setAutenticado(false);
+        router.replace("/login?next=/vencimentos");
+      }
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!ativo) return;
+      setAutenticado(Boolean(session));
+      if (!session) router.replace("/login?next=/vencimentos");
+    });
+    return () => {
+      ativo = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [router]);
+
+  useEffect(() => {
+    if (!autenticado) return;
     (async () => {
       try {
         const todos: any[] = [];
@@ -68,7 +94,7 @@ export default function VencimentosPage() {
         setCarregando(false);
       }
     })();
-  }, []);
+  }, [autenticado]);
 
   const detentoras = useMemo(() => {
     const set = new Set<string>();
@@ -136,6 +162,24 @@ export default function VencimentosPage() {
     setTimeout(() => setCopiado(false), 2500);
   }
 
+  if (!autenticado) {
+    return (
+      <main className="p-4 max-w-xl mx-auto">
+        <div className="bg-white rounded-2xl shadow border p-6 text-center space-y-4 mt-10">
+          <p className="text-5xl">🔒</p>
+          <h1 className="text-2xl font-extrabold text-[#7300E6]">Área do adm</h1>
+          <p className="text-gray-700">A fila de vencimentos é restrita ao administrador.</p>
+          <Link
+            href="/login?next=/vencimentos"
+            className="block w-full min-h-[56px] bg-[#7300E6] text-white px-4 py-3 rounded-xl font-bold shadow"
+          >
+            Entrar como adm
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="p-4 max-w-xl mx-auto space-y-4">
       <div className="bg-[#7300E6] text-white p-6 rounded-2xl shadow-lg">
@@ -143,6 +187,15 @@ export default function VencimentosPage() {
         <p className="text-white/90 text-sm mt-1">
           Acessos por urgência, para pedir renovação antes de a equipe ir a campo.
         </p>
+        <button
+          onClick={async () => {
+            await supabase.auth.signOut();
+            router.replace("/login?next=/vencimentos");
+          }}
+          className="mt-3 bg-white/15 border border-white/40 text-white px-4 py-2 rounded-xl font-bold min-h-[44px]"
+        >
+          Sair
+        </button>
       </div>
 
       {carregando && <p className="text-center font-semibold py-8">Carregando fila...</p>}

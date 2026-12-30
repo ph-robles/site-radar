@@ -63,7 +63,7 @@ export default function HomePage() {
         >
           <span className="text-4xl">⏰</span>
           <p className="font-semibold text-white text-center text-lg">
-            Fila de Vencimentos
+            Fila de Vencimentos (adm)
           </p>
         </button>
 

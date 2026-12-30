@@ -61,7 +61,7 @@ export default function DrawerMenu() {
                     <Link href="/vencimentos" onClick={() => setOpen(false)}
                         className="flex items-center gap-3 font-semibold hover:bg-[#A566FF33] px-3 py-2 rounded-lg transition"
                     >
-                        ⏰ Fila de Vencimentos
+                        ⏰ Fila de Vencimentos (adm)
                     </Link>
                     <Link href="/sobre" onClick={() => setOpen(false)}
                         className="flex items-center gap-3 font-semibold hover:bg-[#A566FF33] px-3 py-2 rounded-lg transition">

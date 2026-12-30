@@ -37,7 +37,7 @@ export default function MenuLateral() {
                     <Link href="/endereco" onClick={() => setOpen(false)}>🧭 Buscar por Endereço</Link>
                     <Link href="/proximo" onClick={() => setOpen(false)}>📍 Próximo a mim</Link>
                     <Link href="/mapa" onClick={() => setOpen(false)}>🗺️ Mapa</Link>
-                    <Link href="/vencimentos" onClick={() => setOpen(false)}>⏰ Fila de Vencimentos</Link>
+                    <Link href="/vencimentos" onClick={() => setOpen(false)}>⏰ Fila de Vencimentos (adm)</Link>
                     <Link href="/sobre" onClick={() => setOpen(false)}>ℹ️ Sobre</Link>
 
 
