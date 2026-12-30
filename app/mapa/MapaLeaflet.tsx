@@ -27,10 +27,21 @@ export default function MapaLeaflet() {
             const container = containerRef.current as any;
             if (!container || container._leaflet_id) return;
 
+            const params = new URLSearchParams(window.location.search);
+            const focoLat = parseFloat(params.get("lat") || "");
+            const focoLng = parseFloat(params.get("lng") || "");
+            const temFoco = Number.isFinite(focoLat) && Number.isFinite(focoLng);
+
             const map = L.map(container, {
                 zoomControl: true,
-                preferCanvas: false,
-            }).setView([-22.9, -43.17], 11);
+                preferCanvas: true,
+            }).setView(temFoco ? [focoLat, focoLng] : [-22.9, -43.17], temFoco ? 15 : 11);
+
+            if (temFoco) {
+                L.circleMarker([focoLat, focoLng], {
+                    radius: 14, color: "#E8541A", weight: 3, fillColor: "#E8541A", fillOpacity: 0.35,
+                }).addTo(map).bindPopup("Site selecionado").openPopup();
+            }
 
             mapInstance = map;
 
@@ -67,8 +78,8 @@ export default function MapaLeaflet() {
             </span>
           </div>`,
                     className: "",
-                    iconSize: [60, 62],
-                    iconAnchor: [30, 44],
+                    iconSize: [44, 48],
+                    iconAnchor: [22, 34],
                     popupAnchor: [0, -46],
                 });
             }
@@ -118,7 +129,7 @@ export default function MapaLeaflet() {
 
                 // Ajusta zoom para mostrar todos os pins
                 const validos = sites.filter((s: any) => s.lat && s.lon);
-                if (validos.length > 0) {
+                if (!temFoco && validos.length > 0) {
                     map.fitBounds(
                         L.latLngBounds(validos.map((s: any) => [s.lat, s.lon])),
                         { padding: [40, 40], maxZoom: 13 }
@@ -145,7 +156,7 @@ export default function MapaLeaflet() {
 
             {/* Legenda */}
             <div style={{
-                position: "absolute", bottom: 24, left: 12, zIndex: 1000,
+                position: "absolute", bottom: 84, left: 12, zIndex: 1000,
                 background: "white", borderRadius: 12, padding: "8px 14px",
                 boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
                 fontSize: 12, fontFamily: "system-ui,sans-serif",

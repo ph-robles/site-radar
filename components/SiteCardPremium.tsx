@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { getStatusPremium, formatarData } from "@/lib/status";
 import FotoGaleria from "@/components/FotoGaleria";
+import { formatarDetentora, textoOuPendente, isCapacitada } from "@/lib/format";
 
 export default function SiteCardPremium({ site }: { site: any }) {
     const status = getStatusPremium(site.data_vencimento);
@@ -36,15 +37,15 @@ export default function SiteCardPremium({ site }: { site: any }) {
             <div className="mt-3 text-black text-sm space-y-1">
 
                 <p>
-                    <b>Retirada da chave:</b> {site.retirada_chave || "N/A"}
+                    <b>Retirada da chave:</b> {textoOuPendente(site.retirada_chave)}
                 </p>
 
                 <p>
-                    <b>Acesso:</b> {site.detentora || "N/A"}
+                    <b>Detentora (pedido de acesso):</b> {formatarDetentora(site.detentora)}
                 </p>
 
                 <p>
-                    <b>Informação:</b> {site.informacao || "N/A"}
+                    <b>Informação:</b> {textoOuPendente(site.informacao)}
                 </p>
 
             </div>
@@ -56,12 +57,12 @@ export default function SiteCardPremium({ site }: { site: any }) {
 
                 <p className="text-sm">
                     <b>Vencimento:</b>{" "}
-                    {site.data_vencimento ? formatarData(site.data_vencimento) : "N/A"}
+                    {site.data_vencimento ? formatarData(site.data_vencimento) : "não informado"}
                 </p>
 
 
                 <span
-                    className={`inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full bg-${status.color}-100 text-${status.color}-700`}
+                    className={`inline-block mt-1 text-xs font-bold px-3 py-1 rounded-full ${status.color === "red" ? "bg-red-100 text-red-700" : status.color === "yellow" ? "bg-yellow-100 text-yellow-800" : status.color === "green" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}`}
                 >
                     {status.label}
                 </span>
@@ -82,12 +83,21 @@ export default function SiteCardPremium({ site }: { site: any }) {
 
 
 
-            {/* Capacitada */}
-            {site.capacitado === "SIM" && (
-                <span className="inline-block bg-purple-100 text-purple-700 text-xs px-2 py-1 mt-2 rounded-full font-semibold">
-                    ⚡ ERB Capacitada
-                </span>
-            )}
+            {/* Capacitada é diferente de acesso válido */}
+            <div className="mt-3 rounded-xl bg-purple-50 border border-purple-200 p-3">
+                {isCapacitada(site) ? (
+                    <span className="inline-block bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full font-semibold">
+                        ⚡ ERB capacitada
+                    </span>
+                ) : (
+                    <span className="inline-block bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full font-semibold">
+                        ERB não capacitada
+                    </span>
+                )}
+                <p className="text-xs text-gray-600 mt-1">
+                    Capacitada indica a estrutura do site. Quem libera a entrada é o acesso acima: confira se está válido antes de ir a campo.
+                </p>
+            </div>
 
 
 

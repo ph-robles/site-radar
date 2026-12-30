@@ -1,10 +1,18 @@
 "use client";
 
+import { useState } from "react";
+
 export default function BotoesPremium({ lat, lon }: { lat: number; lon: number }) {
 
-    function copiarCoordenadas() {
-        navigator.clipboard.writeText(`${lat}, ${lon}`);
-        alert("Coordenadas copiadas!");
+    const [copiado, setCopiado] = useState(false);
+    async function copiarCoordenadas() {
+        try {
+            await navigator.clipboard.writeText(`${lat}, ${lon}`);
+            setCopiado(true);
+            setTimeout(() => setCopiado(false), 2500);
+        } catch {
+            setCopiado(false);
+        }
     }
 
     const urlMapa = `https://www.google.com/maps?q=${lat},${lon}`;
@@ -35,7 +43,7 @@ export default function BotoesPremium({ lat, lon }: { lat: number; lon: number }
                 onClick={copiarCoordenadas}
                 className="col-span-2 bg-gray-200 text-gray-800 py-3 rounded-xl font-semibold shadow hover:bg-gray-300 transition"
             >
-                📋 Copiar Coordenadas
+                {copiado ? "✅ Coordenadas copiadas" : "📋 Copiar Coordenadas"}
             </button>
 
         </div>

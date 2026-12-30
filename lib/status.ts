@@ -17,7 +17,7 @@ export function formatarData(data: string) {
 export function getStatus(dataVencimento: string) {
     if (!dataVencimento) {
         return {
-            label: "Sem data",
+            label: "Vencimento não informado",
             color: "gray",
         };
     }
@@ -30,20 +30,20 @@ export function getStatus(dataVencimento: string) {
 
     if (diffDias < 0) {
         return {
-            label: "VENCIDO",
+            label: "Acesso vencido",
             color: "red",
         };
     }
 
     if (diffDias <= 30) {
         return {
-            label: "⚠️ Próximo do Vencimento",
+            label: "Acesso vence em breve",
             color: "yellow",
         };
     }
 
     return {
-        label: "OK",
+        label: "Acesso válido",
         color: "green",
     };
 }
@@ -54,10 +54,10 @@ export function getStatus(dataVencimento: string) {
 export function getStatusPremium(dataVencimento: string) {
     if (!dataVencimento) {
         return {
-            label: "Sem data",
+            label: "Vencimento não informado",
             color: "gray",
             dias: 0,
-            mensagem: "Sem informação de vencimento",
+            mensagem: "Vencimento não informado na base — confirme antes de ir a campo.",
         };
     }
 
@@ -70,28 +70,28 @@ export function getStatusPremium(dataVencimento: string) {
     // Já está vencido
     if (diffDias < 0) {
         return {
-            label: "VENCIDO",
+            label: "Acesso vencido",
             color: "red",
             dias: diffDias,
-            mensagem: `❌ Vencido há ${Math.abs(diffDias)} dias`,
+            mensagem: `❌ Acesso vencido há ${Math.abs(diffDias)} dias — peça renovação antes de ir a campo.`,
         };
     }
 
     // Faltam 30 dias ou menos
     if (diffDias <= 30) {
         return {
-            label: "PRÓXIMO",
+            label: "Acesso vence em breve",
             color: "yellow",
             dias: diffDias,
-            mensagem: `⚠ Vence em ${diffDias} dias`,
+            mensagem: `⚠ Acesso vence em ${diffDias} dias`,
         };
     }
 
     // Normal
     return {
-        label: "OK",
+        label: "Acesso válido",
         color: "green",
         dias: diffDias,
-        mensagem: `✔ Dentro da validade`,
+        mensagem: `✔ Acesso dentro da validade`,
     };
 }
